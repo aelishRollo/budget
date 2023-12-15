@@ -1,5 +1,24 @@
 import React, { useState, useEffect } from 'react';
 
+type budgetType = {
+  moneyToSpend:number,
+  moneyToFood:number,
+  moneyToEmergencyFund:number,
+  moneyToTithe:number,
+  moneyToGas:number
+  }
+  
+  const budget:budgetType = {
+  
+  moneyToSpend:0,
+  moneyToFood:0,
+  moneyToEmergencyFund:0,
+  moneyToTithe:0,
+  moneyToGas:0
+  
+  }
+  
+
 const Counter: React.FC = () => {
   // Initialize state with value from local storage or default to 0
   const [foo, setFoo] = useState<number>(() => {
