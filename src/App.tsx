@@ -1,12 +1,31 @@
 import React from 'react';
-import logo from './logo.svg';
 import './App.css';
+
+
+type budgetType = {
+moneyToSpend:number,
+moneyToFood:number,
+moneyToEmergencyFund:number,
+moneyToTithe:number,
+moneyToGas:number
+}
+
+const budget:budgetType = {
+
+moneyToSpend:0,
+moneyToFood:0,
+moneyToEmergencyFund:0,
+moneyToTithe:0,
+moneyToGas:0
+
+}
+
+
 
 function App() {
   return (
     <div className="App">
       <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
         <p>
           Edit <code>src/App.tsx</code> and save to reload.
         </p>
