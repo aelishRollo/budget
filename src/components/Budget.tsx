@@ -1,5 +1,11 @@
 import React, { useState, useEffect, FormEvent } from 'react';
 
+
+
+//select up to all 5 of the moneyTo... and then have a 'pay recurring fee' button to take $ out of that
+//pay recurring fee will be things like rent, gym, etc.
+
+
 type budgetType = {
   moneyToSpend:number,
   moneyToFood:number,
