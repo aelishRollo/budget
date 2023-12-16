@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
 import { useFoo } from './FooContext';
 
+
 const BulkOperations: React.FC = () => {
   const [additionAmount, setAdditionAmount] = useState<string>('');
   const [subtractionAmount, setSubtractionAmount] = useState<string>('');
   const [selections, setSelections] = useState<boolean[]>(new Array(5).fill(false));
   const { distributeAddition, distributeSubtraction } = useFoo();
+  const names = ['Something Good','Tithe','Spending','Food','Gas']
 
   const handleDistributeAddition = () => {
     const parsedAmount = parseFloat(additionAmount);
@@ -42,14 +44,14 @@ const BulkOperations: React.FC = () => {
       {/* Selective Subtraction Form */}
       <div>
         <h3>Selective Subtraction</h3>
-        {[...Array(5)].map((_, index) => (
+        {names.map((name, index) => (
           <label key={index}>
             <input
               type="checkbox"
               checked={selections[index]}
               onChange={() => handleCheckboxChange(index)}
             />
-            Foo{index + 1}
+            {name}
           </label>
         ))}
         <input
