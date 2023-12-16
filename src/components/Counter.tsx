@@ -3,9 +3,10 @@ import { useFoo } from './FooContext';
 
 interface CounterProps {
   index: number;
+  name:string;
 }
 
-const Counter: React.FC<CounterProps> = ({ index }) => {
+const Counter: React.FC<CounterProps> = ({ index,name }) => {
   const { values, addToFoo, subtractFromFoo } = useFoo();
   const [amount, setAmount] = useState<string>('');
 
@@ -25,7 +26,7 @@ const Counter: React.FC<CounterProps> = ({ index }) => {
 
   return (
     <div>
-      <p>Foo{index + 1}: {values[index]}</p>
+      <p>{name}: {values[index]}</p>
       <input
         type="number"
         step="0.01"
