@@ -1,25 +1,19 @@
 import React from 'react';
-import './App.css';
-import Budget from './components/Budget';
-import GenericCounter from './components/GenericBudget';
-import { CounterProvider } from './components/BudgetContext';
+import { FooProvider } from './components/FooContext';
 import Counter from './components/Counter';
+import BulkOperations from './components/BulkOperations';
 
-
-function App() {
+const App: React.FC = () => {
   return (
-    <div className="App">
-      <header className="App-header">
-        <CounterProvider>
-          <div className="App" style={{ display: 'flex', justifyContent: 'center' }}>
-            {Array.from({ length: 5 }, (_, index) => (
-              <Counter key={index} index={index} />
-            ))}
-          </div>
-        </CounterProvider>
-      </header>
-    </div>
+    <FooProvider>
+      <div style={{ display: 'flex', justifyContent: 'space-around' }}>
+        {[...Array(5)].map((_, index) => (
+          <Counter key={index} index={index} />
+        ))}
+      </div>
+      <BulkOperations />
+    </FooProvider>
   );
-}
+};
 
 export default App;

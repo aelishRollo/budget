@@ -1,36 +1,37 @@
 import React, { useState } from 'react';
-import { useCounterContext } from './BudgetContext';
+import { useFoo } from './FooContext';
 
 interface CounterProps {
   index: number;
 }
 
 const Counter: React.FC<CounterProps> = ({ index }) => {
-  const { counters, addValue, subtractValue } = useCounterContext();
-  const [inputValue, setInputValue] = useState('');
-
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setInputValue(e.target.value);
-  };
+  const { values, addToFoo, subtractFromFoo } = useFoo();
+  const [amount, setAmount] = useState<string>('');
 
   const handleAdd = () => {
-    const value = parseFloat(inputValue);
-    if (!isNaN(value) && value.toFixed(2) === inputValue) {
-      addValue(index, value);
+    const parsedAmount = parseFloat(amount);
+    if (!isNaN(parsedAmount)) {
+      addToFoo(index, parsedAmount);
     }
   };
 
   const handleSubtract = () => {
-    const value = parseFloat(inputValue);
-    if (!isNaN(value) && value.toFixed(2) === inputValue) {
-      subtractValue(index, value);
+    const parsedAmount = parseFloat(amount);
+    if (!isNaN(parsedAmount)) {
+      subtractFromFoo(index, parsedAmount);
     }
   };
 
   return (
-    <div style={{ display: 'inline-block', margin: '10px' }}>
-      <p>Foo{index + 1}: {counters[index]}</p>
-      <input type="text" value={inputValue} onChange={handleInputChange} />
+    <div>
+      <p>Foo{index + 1}: {values[index]}</p>
+      <input
+        type="number"
+        step="0.01"
+        value={amount}
+        onChange={(e) => setAmount(e.target.value)}
+      />
       <button onClick={handleAdd}>Add</button>
       <button onClick={handleSubtract}>Subtract</button>
     </div>
