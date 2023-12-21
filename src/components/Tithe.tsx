@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
+import { useMoneyContext } from './MoneyContext';
 
 const MonetaryComponent: React.FC = () => {
-    const [tithe, setTithe] = useState<number>(0.00);
+    const {tithe, setTithe} = useMoneyContext()
     const [inputValue, setInputValue] = useState<string>('');
 
     const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {

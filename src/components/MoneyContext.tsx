@@ -6,6 +6,8 @@ interface MoneyContextType {
     setSomethingGood: React.Dispatch<React.SetStateAction<number>>;
     spending: number;
     setSpending: React.Dispatch<React.SetStateAction<number>>;
+    tithe: number;
+    setTithe: React.Dispatch<React.SetStateAction<number>>;
 }
 
 // Create the context with a default value
@@ -23,9 +25,10 @@ export const useMoneyContext = () => {
 export const MoneyContextProvider: React.FC<{children: ReactNode}> = ({ children }) => {
     const [somethingGood, setSomethingGood] = useState<number>(0.00);
     const [spending, setSpending] = useState<number>(0.00);
+    const [tithe, setTithe] = useState<number>(0.00);
 
     return (
-        <MoneyContext.Provider value={{ somethingGood, setSomethingGood,spending,setSpending }}>
+        <MoneyContext.Provider value={{ somethingGood, setSomethingGood, spending, setSpending, tithe, setTithe }}>
             {children}
         </MoneyContext.Provider>
     );
