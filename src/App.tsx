@@ -1,6 +1,7 @@
 import React from 'react';
-import SomethingGood from './components/somethingGood'
+import SomethingGood from './components/SomethingGood'
 import Tithe from './components/Tithe'
+import FoodAndGas from './components/FoodAndGas'
 
 
 const App: React.FC = () => {
@@ -8,6 +9,8 @@ const App: React.FC = () => {
     <div>
     <SomethingGood />
     <Tithe />
+    <FoodAndGas />
+
     </div>
   );
 };
